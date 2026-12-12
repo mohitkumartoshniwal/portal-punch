@@ -3,6 +3,7 @@ dist/
 evidence/
 src/local-models/
 *.glb
-**/AGENTS.md
+src/AGENTS.md
+public/**/AGENTS.md
 package-lock.json
 opencode.json

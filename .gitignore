@@ -61,7 +61,6 @@ pids/
 /.codex/
 /.claude/
 /.cursor/
-/AGENTS.md
 /src/AGENTS.md
 /public/scenes/AGENTS.md
 /public/ui/AGENTS.md
