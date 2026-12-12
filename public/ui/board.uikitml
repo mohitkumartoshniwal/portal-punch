@@ -1,0 +1,23 @@
+<style>
+ .box { flex-direction: column; align-items: center; justify-content: center; background-color: #091326; border-radius: 4; border-width: 0.25; border-color: #446294; padding: 3; gap: 2; }
+ .title { font-size: 6; font-weight: 700; color: #f4f8ff; }
+ .countdown { display: none; font-size: 53; font-weight: 700; color: #deff86; }
+ .small { font-size: 3.4; color: #c0d3ef; }
+ .row { flex-direction: row; gap: 2; align-items: center; justify-content: center; }
+ .action { border-radius: 2; width: 24; height: 9; align-items: center; justify-content: center; background-color: #243757; cursor: pointer; }
+ .label { font-size: 3.5; color: #ffffff; font-weight: 700; }
+</style>
+<div>
+ <span id="countdown" class="countdown">3</span>
+ <div class="box" id="box">
+ <span id="title" class="title">Punch the orb to begin.</span>
+ <span id="line" class="small">Punch green. Dodge red.</span>
+ <span id="detail" class="small">Five consecutive misses end the run.</span>
+ <span id="stats" class="small">Maintain clear space around you.</span>
+ <div id="actions" class="row">
+  <div class="action" id="again" style="background-color: #a6ff55;"><span class="label" style="color: #0a161d;">Play Again</span></div>
+  <div class="action" id="center"><span class="label">Recenter</span></div>
+  <div class="action" id="exit"><span class="label">Exit VR</span></div>
+ </div>
+ </div>
+</div>

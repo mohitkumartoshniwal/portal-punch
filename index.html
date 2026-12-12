@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Portal Punch — A VR reaction game</title>
+    <meta
+      name="description"
+      content="Punch incoming energy orbs, dodge danger mines and beat your personal best. A VR reaction game for Meta Quest."
+    />
+    <meta name="theme-color" content="#050819" />
+    <meta property="og:title" content="Portal Punch" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Punch green. Dodge red. Beat your personal best."
+    />
+    <link rel="icon" href="/portal.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="scene-container"></div>
+    <main id="landing">
+      <header>
+        <div class="tag"><i></i>A VR reaction game<i></i></div>
+        <h1>Portal <em>Punch</em></h1>
+        <p>
+          Punch incoming energy orbs, dodge danger mines<br class="wide" />
+          and beat your personal best.
+        </p>
+      </header>
+      <footer>
+        <button id="enter" hidden>
+          <svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true">
+            <path
+              d="M5 4h16q3 0 3.5 4l.4 7q0 3-3 3h-4l-3-3q-2-2-4 0l-3 3H4q-3 0-3-3l.5-7Q2 4 5 4Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle cx="7.6" cy="10.5" r="2" />
+            <circle cx="18.4" cy="10.5" r="2" />
+          </svg>
+          Enter VR
+        </button>
+        <div id="status" role="status">Opening the arena…</div>
+      </footer>
+    </main>
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>

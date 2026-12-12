@@ -1,0 +1,85 @@
+{
+  "version": "iwsdk.scene.v1",
+  "units": "meters",
+  "components": {
+    "com.iwsdk.components.IBLGradient": {
+      "sky": [0.54, 0.7, 1, 1],
+      "equator": [0.47, 0.55, 0.72, 1],
+      "ground": [0.1, 0.11, 0.2, 1],
+      "intensity": 0.82
+    }
+  },
+  "environment": {
+    "shadows": false
+  },
+  "resources": {},
+  "nodes": [
+    {
+      "id": "glove",
+      "name": "glove",
+      "content": {
+        "type": "asset",
+        "asset": "glove"
+      },
+      "transform": {
+        "position": [0, -10, -1.4]
+      }
+    },
+    {
+      "id": "danger",
+      "name": "danger",
+      "content": {
+        "type": "asset",
+        "asset": "danger"
+      },
+      "transform": {
+        "position": [0, -10, -1.4]
+      }
+    },
+    {
+      "id": "board",
+      "name": "board",
+      "content": {
+        "type": "asset",
+        "asset": "board"
+      },
+      "transform": {
+        "position": [0, 1.92, -1.4]
+      },
+      "components": {
+        "RayInteractable": {},
+        "PokeInteractable": {}
+      }
+    },
+    {
+      "id": "key",
+      "name": "Cold key",
+      "transform": {
+        "rotationDeg": [-42, 30, 0],
+        "position": [2, 4, 2]
+      },
+      "components": {
+        "DirectionalLight": {
+          "color": [0.78, 0.9, 1, 1],
+          "intensity": 2.7,
+          "castShadow": false
+        }
+      }
+    },
+    {
+      "id": "rim",
+      "name": "Violet rim",
+      "transform": {
+        "rotationDeg": [-25, -155, 0],
+        "position": [-1, 1, -3]
+      },
+      "components": {
+        "DirectionalLight": {
+          "color": [0.48, 0.52, 1, 1],
+          "intensity": 4,
+          "castShadow": false
+        }
+      }
+    }
+  ]
+}
