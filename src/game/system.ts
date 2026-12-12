@@ -231,6 +231,7 @@ export class Game extends createSystem({
       return;
     }
     this.reset();
+    this.recenter = true;
     this.transition('again');
   }
   private suspendRun() {
@@ -508,6 +509,8 @@ export class Game extends createSystem({
       this.forward.set(0, 0, -1).applyQuaternion(this.orientation);
       this.arena.center(this.eye, Math.atan2(-this.forward.x, -this.forward.z));
       this.inverse.copy(this.arena.quaternion).invert();
+      // Discard head movement measured from the previous arena center.
+      this.head.set(0, 0, 0);
       if (this.phase === 'READY') this.transition('enter');
     }
     this.oldHead.copy(this.head);

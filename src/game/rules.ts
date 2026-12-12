@@ -1,6 +1,6 @@
 export const tune = {
-  radius: 4.7,
-  angle: 16,
+  radius: 5.25,
+  angle: 14.5,
   height: [0.18, 0.08, 0, 0.08, 0.18],
   glove: 0.082,
   orb: 0.125,
@@ -39,7 +39,7 @@ export const tune = {
       score: 0,
       lanes: [1, 2, 3],
       limit: 1,
-      orbSeconds: 1.1,
+      orbSeconds: 1.24,
       mineSpeed: 2.12,
       interval: 1.32,
       danger: 0.14,
@@ -48,7 +48,7 @@ export const tune = {
       score: 10,
       lanes: [0, 1, 2, 3, 4],
       limit: 2,
-      orbSeconds: 0.87,
+      orbSeconds: 0.98,
       mineSpeed: 2.43,
       interval: 1.02,
       danger: 0.2,
@@ -57,7 +57,7 @@ export const tune = {
       score: 30,
       lanes: [0, 1, 2, 3, 4],
       limit: 3,
-      orbSeconds: 0.8,
+      orbSeconds: 0.9,
       mineSpeed: 2.74,
       interval: 0.61,
       danger: 0.26,
@@ -290,7 +290,7 @@ export function planPractice(
   const y = mine ? -0.27 : -0.2;
   const z = mine ? 0 : -reach;
   const start = now + tune.warn;
-  const flight = mine ? 2.45 : 1.65;
+  const flight = mine ? 2.74 : 1.86;
   const distance = Math.hypot(from.x, from.y - y, from.z - z);
   return {
     lane: 2,

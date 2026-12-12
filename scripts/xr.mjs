@@ -189,16 +189,18 @@ try {
     `Punches 1 / Valid misses ${five.misses}`,
   );
   await screenshot('results');
-  await moveDevice(0.08, 1.6, 0, 0, 'headset');
+  await moveDevice(0.63, 1.6, 0, 0, 'headset');
   await clickMenu('center', 0);
   const origin = async () =>
     (
       await callRuntime('ecs_query_entity', { entityIndex: root })
     ).components.find((q) => q.componentId === 'Transform').values.position;
-  assert.ok(Math.abs((await origin())[0] - 0.08) < 0.002);
+  assert.ok(Math.abs((await origin())[0] - 0.63) < 0.002);
   await recordState('Recenter');
-  await clickMenu('again', -0.18);
+  await moveDevice(0.08, 1.6, 0, 0.18, 'headset');
+  await clickMenu('again', 0.63 - 0.18);
   await waitForPhase('CALIBRATING');
+  assert.ok(Math.abs((await origin())[0] - 0.08) < 0.002);
   assert.equal((await recordState('Replay')).score, 0);
   await callRuntime('xr_set_input_mode', { mode: 'hand' });
   await wait(1750);

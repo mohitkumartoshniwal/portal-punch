@@ -83,27 +83,27 @@ test('difficulty locks at final tier and is independent of time', () => {
   assert.deepEqual(tier(0).lanes, [1, 2, 3]);
   assert.equal(tier(999), tier(30));
 });
-test('all five moving portals stay about 4.7 m away within the forward 64 degrees', () => {
+test('all five moving portals stay about 5.25 m away within the forward 58 degrees', () => {
   const directions = (score) =>
     tier(score).lanes.map((lane) => {
       const { x, z } = gate(lane);
-      assert.ok(Math.abs(Math.hypot(x, z) - 4.7) < 1e-6);
+      assert.ok(Math.abs(Math.hypot(x, z) - 5.25) < 1e-6);
       return Math.round((Math.atan2(x, -z) * 1800) / Math.PI) / 10;
     });
-  assert.deepEqual(directions(9), [-16, 0, 16]);
-  assert.deepEqual(directions(10), [-32, -16, 0, 16, 32]);
+  assert.deepEqual(directions(9), [-14.5, 0, 14.5]);
+  assert.deepEqual(directions(10), [-29, -14.5, 0, 14.5, 29]);
   for (let lane = 0; lane < 5; lane++)
     for (let t = 0; t < 12; t += 0.1) {
       const p = {};
       placeGate(p, lane, t, true);
-      assert.ok(Math.abs(Math.atan2(p.x, -p.z)) <= (32 * Math.PI) / 180 + 1e-6);
-      assert.ok(Math.abs(Math.hypot(p.x, p.z) - 4.7) < 0.241);
+      assert.ok(Math.abs(Math.atan2(p.x, -p.z)) <= (29 * Math.PI) / 180 + 1e-6);
+      assert.ok(Math.abs(Math.hypot(p.x, p.z) - 5.25) < 0.241);
     }
 });
 test('each hit shortens orb flight until the speed cap, independent of launch distance', () => {
-  assert.equal(orbSeconds(0), 1.1);
-  assert.equal(orbSeconds(10), 0.87);
-  assert.equal(orbSeconds(999), 0.8);
+  assert.equal(orbSeconds(0), 1.24);
+  assert.equal(orbSeconds(10), 0.98);
+  assert.equal(orbSeconds(999), 0.9);
   for (let n = 1; n <= 30; n++) {
     assert.ok(orbSeconds(n) < orbSeconds(n - 1));
     const p = plan(0, n, [], -1, 0.42, seeded(n), false);
@@ -125,10 +125,10 @@ test('orbs and mines travel directly through their aim points from every lane', 
         const speed = distance / duration;
         if (mine) {
           assert.ok(Math.abs(speed - tier(score).mineSpeed) < 1e-6);
-          assert.ok(duration > 1.65 && duration < 2.3);
+          assert.ok(duration > 1.85 && duration < 2.55);
         } else {
           assert.ok(speed <= tune.maxOrbSpeed + 1e-6);
-          assert.ok(duration >= 0.799 && duration < 1.11);
+          assert.ok(duration >= 0.899 && duration < 1.25);
         }
         samplePath(pos, p, 0);
         assert.deepEqual(pos, g);
