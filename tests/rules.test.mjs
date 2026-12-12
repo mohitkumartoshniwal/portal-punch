@@ -83,11 +83,11 @@ test('difficulty locks at final tier and is independent of time', () => {
   assert.deepEqual(tier(0).lanes, [1, 2, 3]);
   assert.equal(tier(999), tier(30));
 });
-test('all five moving portals stay within the forward 64 degrees', () => {
+test('all five moving portals stay about 4.7 m away within the forward 64 degrees', () => {
   const directions = (score) =>
     tier(score).lanes.map((lane) => {
       const { x, z } = gate(lane);
-      assert.ok(Math.abs(Math.hypot(x, z) - 4.05) < 1e-6);
+      assert.ok(Math.abs(Math.hypot(x, z) - 4.7) < 1e-6);
       return Math.round((Math.atan2(x, -z) * 1800) / Math.PI) / 10;
     });
   assert.deepEqual(directions(9), [-16, 0, 16]);
@@ -97,13 +97,13 @@ test('all five moving portals stay within the forward 64 degrees', () => {
       const p = {};
       placeGate(p, lane, t, true);
       assert.ok(Math.abs(Math.atan2(p.x, -p.z)) <= (32 * Math.PI) / 180 + 1e-6);
-      assert.ok(Math.hypot(p.x, p.z) > 3.8);
+      assert.ok(Math.abs(Math.hypot(p.x, p.z) - 4.7) < 0.241);
     }
 });
 test('each hit shortens orb flight until the speed cap, independent of launch distance', () => {
-  assert.equal(orbSeconds(0), 0.94);
-  assert.equal(orbSeconds(10), 0.74);
-  assert.equal(orbSeconds(999), 0.68);
+  assert.equal(orbSeconds(0), 1.1);
+  assert.equal(orbSeconds(10), 0.87);
+  assert.equal(orbSeconds(999), 0.8);
   for (let n = 1; n <= 30; n++) {
     assert.ok(orbSeconds(n) < orbSeconds(n - 1));
     const p = plan(0, n, [], -1, 0.42, seeded(n), false);
@@ -121,7 +121,15 @@ test('orbs and mines travel directly through their aim points from every lane', 
           pos = {};
         lanes.add(p.lane);
         const duration = p.arrival - p.start;
-        assert.ok(duration >= 0.679 && duration < (mine ? 1.8 : 0.95));
+        const distance = Math.hypot(p.x - g.x, p.y - g.y, p.z - g.z);
+        const speed = distance / duration;
+        if (mine) {
+          assert.ok(Math.abs(speed - tier(score).mineSpeed) < 1e-6);
+          assert.ok(duration > 1.65 && duration < 2.3);
+        } else {
+          assert.ok(speed <= tune.maxOrbSpeed + 1e-6);
+          assert.ok(duration >= 0.799 && duration < 1.11);
+        }
         samplePath(pos, p, 0);
         assert.deepEqual(pos, g);
         samplePath(pos, p, 0.5);
@@ -225,7 +233,7 @@ test('sweep catches a fast crossing and rejects passive, retreating and off-axis
   assert.ok(!strikes(a, b, p(-0.6), p(-0.1), p(2)));
   assert.ok(!strikes(a, b, p(-0.1, 0.3), p(-0.8, 0.3), p(-2)));
 });
-test('the 21 cm orb counts a moving glove at its edge', () => {
+test('the 25 cm orb counts a moving glove at its edge', () => {
   const orb = { x: 0, y: 0, z: -0.42 };
   const punchesAt = (x) =>
     strikes(
@@ -235,9 +243,9 @@ test('the 21 cm orb counts a moving glove at its edge', () => {
       { x, y: 0, z: -0.6 },
       { x: 0, y: 0, z: -2 },
     );
-  assert.equal(tune.orb * 2, 0.21);
-  assert.equal(punchesAt(0.18), true);
-  assert.equal(punchesAt(0.19), false);
+  assert.equal(tune.orb * 2, 0.25);
+  assert.equal(punchesAt(0.2), true);
+  assert.equal(punchesAt(0.21), false);
 });
 test('best persists, never decreases, tolerates corruption and unavailable storage', () => {
   let value = 'invalid';
@@ -302,5 +310,6 @@ test('practice runs in order, resumes the interrupted step, and uses slower cent
   assert.equal(orb.z, -0.43);
   assert.equal(mine.z, 0);
   assert.ok(orb.arrival - orb.start > orbSeconds(0));
-  assert.ok(mine.arrival - mine.start > tune.radius / tier(0).red);
+  const mineDistance = Math.hypot(origin.x, origin.y - mine.y, origin.z);
+  assert.ok(mine.arrival - mine.start > mineDistance / tier(0).mineSpeed);
 });

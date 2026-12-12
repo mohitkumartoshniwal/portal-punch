@@ -1,9 +1,9 @@
 export const tune = {
-  radius: 4.05,
+  radius: 4.7,
   angle: 16,
   height: [0.18, 0.08, 0, 0.08, 0.18],
   glove: 0.082,
-  orb: 0.105,
+  orb: 0.125,
   mine: 0.108,
   head: 0.106,
   torso: 0.123,
@@ -39,8 +39,8 @@ export const tune = {
       score: 0,
       lanes: [1, 2, 3],
       limit: 1,
-      orbSeconds: 0.94,
-      red: 2.36,
+      orbSeconds: 1.1,
+      mineSpeed: 2.12,
       interval: 1.32,
       danger: 0.14,
     },
@@ -48,8 +48,8 @@ export const tune = {
       score: 10,
       lanes: [0, 1, 2, 3, 4],
       limit: 2,
-      orbSeconds: 0.74,
-      red: 2.7,
+      orbSeconds: 0.87,
+      mineSpeed: 2.43,
       interval: 1.02,
       danger: 0.2,
     },
@@ -57,8 +57,8 @@ export const tune = {
       score: 30,
       lanes: [0, 1, 2, 3, 4],
       limit: 3,
-      orbSeconds: 0.68,
-      red: 3.04,
+      orbSeconds: 0.8,
+      mineSpeed: 2.74,
       interval: 0.61,
       danger: 0.26,
     },
@@ -263,7 +263,7 @@ export function plan(
       start = now + tune.warn;
     const distance = Math.hypot(x - g.x, y - g.y, z - g.z);
     const flight = mine
-      ? distance / d.red
+      ? distance / d.mineSpeed
       : Math.max(orbSeconds(score), distance / tune.maxOrbSpeed);
     const p = {
       x,
@@ -290,7 +290,7 @@ export function planPractice(
   const y = mine ? -0.27 : -0.2;
   const z = mine ? 0 : -reach;
   const start = now + tune.warn;
-  const flight = mine ? 1.95 : 1.4;
+  const flight = mine ? 2.45 : 1.65;
   const distance = Math.hypot(from.x, from.y - y, from.z - z);
   return {
     lane: 2,
